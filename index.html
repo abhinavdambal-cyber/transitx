@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a31" />
+  <title>TrackMyBus | Hubballi–Dharwad Smart Transit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="TrackMyBus home">
+        <span class="brand-icon">▣</span><span><b>TrackMyBus</b><small>Hubballi–Dharwad Smart Transit</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#live" class="nav-link">Live Map</a>
+        <a href="#routes" class="nav-link">Routes</a>
+        <a href="#schedules" class="nav-link">Schedules</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="signInBtn">Sign In</button>
+        <button class="btn btn-primary" id="loginBtn">Login</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero page-section" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="eyebrow">SMARTER CITY COMMUTES</span>
+          <h1>Track Your Bus<br/><span>in Real Time.</span></h1>
+          <p>Live bus tracking, schedules, and corridor updates across Hubballi and Dharwad.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary btn-large" href="#live">➤ Explore Live Map</a>
+            <a class="btn btn-glass btn-large" href="#planner">Plan Journey</a>
+          </div>
+          <form class="quick-search glass-panel" id="quickSearch">
+            <label class="sr-only" for="quickQuery">Enter bus route or stop</label>
+            <input id="quickQuery" placeholder="⌕  Enter bus route or stop" />
+            <button class="btn btn-primary" type="submit">⌕ Track Live</button>
+          </form>
+          <div class="hero-stats">
+            <div><b id="statBuses">18</b><span>Simulated buses</span></div>
+            <div><b>24</b><span>Key stops</span></div>
+            <div><b>2</b><span>Twin cities</span></div>
+          </div>
+        </div>
+        <div class="hero-note"><span class="pulse-dot"></span> Live simulation running <small>Demo data · Not official transit information</small></div>
+      </section>
+
+      <section class="section intro-section">
+        <div><span class="eyebrow">ONE PLATFORM, EVERY JOURNEY</span><h2>Your city. Your route.<br/>Your time.</h2></div>
+        <p>TrackMyBus is a student-built public transport prototype for the Hubballi–Dharwad region. Explore sample routes, view moving bus markers, estimate arrivals and plan a trip using simulated transit data.</p>
+      </section>
+
+      <section class="section" id="live">
+        <div class="section-heading"><div><span class="eyebrow">LIVE TRANSIT</span><h2>Live bus tracking</h2><p>Explore simulated buses moving along selected corridors.</p></div><span class="status-pill"><i></i> Simulation online</span></div>
+        <div class="tracking-layout">
+          <aside class="side-panel">
+            <div class="panel-tabs">
+              <button class="tab active" data-tab="stops">Stops</button>
+              <button class="tab" data-tab="buses">Buses</button>
+              <button class="tab" data-tab="alerts">Alerts <span class="count">2</span></button>
+            </div>
+            <div id="sideContent"></div>
+          </aside>
+          <div class="map-card">
+            <div class="map-toolbar"><div><b>Hubballi – Dharwad corridor</b><small>Illustrative map · Not to scale</small></div><div class="map-tools"><button id="zoomIn" title="Zoom in">＋</button><button id="zoomOut" title="Zoom out">－</button></div></div>
+            <div class="map-canvas" id="mapCanvas">
+              <svg viewBox="0 0 900 560" role="img" aria-label="Illustrative Hubballi Dharwad transit route map">
+                <defs><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M 42 0 L 0 0 0 42" fill="none" stroke="#31415a" stroke-width="1"/></pattern></defs>
+                <rect width="900" height="560" fill="#14243b"/><rect width="900" height="560" fill="url(#grid)" opacity=".8"/>
+                <g fill="none" stroke="#2c405a" stroke-width="3" opacity=".8"><path d="M0 130 Q180 80 300 180 T600 150 T900 190"/><path d="M20 440 Q180 350 340 420 T650 380 T920 450"/><path d="M140 0 Q220 160 180 300 T260 560"/><path d="M690 0 Q620 150 700 280 T650 560"/><path d="M0 280 Q220 250 400 290 T900 260"/></g>
+                <path d="M180 110 C270 160 270 210 350 260 S490 350 570 365 S700 400 790 470" fill="none" stroke="#ff68bc" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+                <path d="M180 110 C310 70 410 130 510 190 S670 230 760 100" fill="none" stroke="#5e9cff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+                <path d="M350 260 C430 300 460 400 570 365 S720 340 790 470" fill="none" stroke="#ffad4d" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+                <path d="M80 490 C210 450 300 480 410 500 S620 520 790 470" fill="none" stroke="#43d6b0" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+                <g id="stopMarkers"></g><g id="busMarkers"></g>
+                <g font-family="Arial" font-size="14" fill="#dce9f9" opacity=".85"><text x="125" y="80">DHARWAD</text><text x="710" y="520">HUBBALLI</text><text x="480" y="300" fill="#7fabc7">Twin City Corridor</text></g>
+              </svg>
+              <div class="map-legend"><span><i class="pink"></i> Chigari BRTS</span><span><i class="blue"></i> City Express</span><span><i class="orange"></i> Feeder Line</span></div>
+            </div>
+            <div class="map-footer"><span><i class="pulse-dot"></i> Positions update automatically</span><span id="lastUpdated">Updated just now</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section planner-section" id="planner">
+        <div class="section-heading"><div><span class="eyebrow">JOURNEY PLANNER</span><h2>Where do you want to go?</h2><p>Find a suggested connection between popular city stops.</p></div></div>
+        <div class="planner-card">
+          <div class="planner-fields">
+            <label>Starting point<select id="fromStop"></select></label>
+            <button class="swap-btn" id="swapStops" title="Swap locations">⇄</button>
+            <label>Destination<select id="toStop"></select></label>
+            <label>Departure<select id="departure"><option>Leave now</option><option>In 15 minutes</option><option>In 30 minutes</option><option>Tomorrow morning</option></select></label>
+            <button class="btn btn-primary" id="planBtn">Search routes</button>
+          </div>
+          <div class="suggestions"><button data-from="Hubballi CBT">Hubballi CBT</button><button data-to="Dharwad Bus Stand">Dharwad Bus Stand</button><button data-to="Unkal Lake">Unkal Lake</button><button data-to="Vidyanagar (KIMS)">Vidyanagar (KIMS)</button></div>
+          <div id="routeResults" class="route-results"><div class="empty-state">Choose your starting point and destination, then search for a route.</div></div>
+        </div>
+      </section>
+
+      <section class="section" id="routes">
+        <div class="section-heading"><div><span class="eyebrow">CITY NETWORK</span><h2>Popular corridors</h2><p>Sample routes designed for the Hubballi–Dharwad demo.</p></div></div>
+        <div class="route-grid" id="routeGrid"></div>
+      </section>
+
+      <section class="section schedule-section" id="schedules">
+        <div class="section-heading"><div><span class="eyebrow">SERVICE INFORMATION</span><h2>Sample schedules</h2><p>Illustrative timings for prototype demonstration only.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Route</th><th>From</th><th>To</th><th>Frequency</th><th>First service</th><th>Last service</th></tr></thead><tbody id="scheduleRows"></tbody></table></div>
+      </section>
+
+      <section class="section about-section" id="about">
+        <div class="about-copy"><span class="eyebrow">ABOUT TRACKMYBUS</span><h2>Making every journey smarter.</h2><p>TrackMyBus is a software-only public transport tracking prototype. It demonstrates how commuters could explore routes, check estimated arrival times and plan journeys across Hubballi and Dharwad—without requiring physical GPS hardware.</p><div class="about-points"><span>✓ Simulated bus movement</span><span>✓ Route and stop discovery</span><span>✓ Journey planning</span><span>✓ Service alerts</span></div></div>
+        <div class="about-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="bus-illustration">▰</div><div class="visual-label">TWIN CITY<br/><b>SMART TRANSIT</b></div></div>
+      </section>
+    </main>
+
+    <footer><a class="brand" href="#home"><span class="brand-icon">▣</span><span><b>TrackMyBus</b><small>Hubballi–Dharwad Smart Transit</small></span></a><p>Student prototype · Simulated data only · © 2026 TrackMyBus</p><a href="#home">Back to top ↑</a></footer>
+  </div>
+
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="auth-modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <span class="brand-icon">▣</span><h2 id="authTitle">Welcome back</h2><p>Sign in to save your favourite routes.</p>
+      <div class="auth-switch"><button class="active" data-auth="login">Login</button><button data-auth="signup">Sign up</button></div>
+      <form id="authForm"><label id="nameField" class="hidden">Full name<input id="authName" placeholder="Your name"/></label><label>Email address<input id="authEmail" type="email" placeholder="name@example.com" required/></label><label>Password<input id="authPassword" type="password" placeholder="At least 6 characters" minlength="6" required/></label><button class="btn btn-primary full-width" type="submit" id="authSubmit">Login</button></form>
+      <small class="auth-note">Demo authentication only. Details are not sent to a server.</small>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
