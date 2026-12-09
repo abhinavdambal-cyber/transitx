@@ -131,7 +131,9 @@ async function runSimulationTick() {
     const { error } = await supabaseAdmin.from('bus_positions').insert(positions);
 
     if (error) {
-      console.error(`[simulation] Failed to insert bus_positions: ${error.message}`);
+      console.error(
+        `[simulation] Failed to insert bus_positions: message=${error.message || 'none'}, code=${error.code || 'none'}, details=${error.details || 'none'}, hint=${error.hint || 'none'}`
+      );
       return;
     }
 

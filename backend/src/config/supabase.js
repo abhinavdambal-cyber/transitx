@@ -6,15 +6,14 @@ const supabaseUrl = rawSupabaseUrl?.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$
 const supabaseKey = (process.env.SUPABASE_KEY || process.env.SUPABASE_ANON_KEY)?.trim();
 const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY?.trim();
 
-if (!supabaseUrl || !supabaseKey) {
-  console.warn(
-    'Warning: SUPABASE_URL and SUPABASE_KEY environment variables must be set to connect to Supabase.'
-  );
-}
+const missingEnvVars = [];
+if (!supabaseUrl) missingEnvVars.push('SUPABASE_URL');
+if (!supabaseKey) missingEnvVars.push('SUPABASE_KEY');
+if (!supabaseSecretKey) missingEnvVars.push('SUPABASE_SECRET_KEY');
 
-if (!supabaseUrl || !supabaseSecretKey) {
+if (missingEnvVars.length > 0) {
   console.warn(
-    'Warning: SUPABASE_SECRET_KEY is not set; server-side simulation writes will be disabled.'
+    `[supabase] Missing required environment variable(s): ${missingEnvVars.join(', ')}`
   );
 }
 
